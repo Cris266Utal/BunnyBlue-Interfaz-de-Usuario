@@ -29,15 +29,27 @@
   document.getElementById("foot").outerHTML =
     `<footer class="foot">${menu("menu-foot")}
        <div class="foot-fila"><span>© 2026 BunnyBlue</span>
-       <span class="foot-links"><a href="#">Servicio al cliente</a><a href="#">Nuestra Empresa</a><a href="#">Redes Sociales</a></span></div></footer>`;
-  document.querySelectorAll(".foot-links a").forEach(a => a.addEventListener("click", e => e.preventDefault()));
+       <span class="foot-links"><a href="#servicio" data-info="servicio">Servicio al cliente</a><a href="#empresa" data-info="empresa">Nuestra Empresa</a><a href="#redes" data-info="redes">Redes Sociales</a></span></div></footer>`;
+  /* Contenido de ejemplo de los enlaces del pie (datos inventados para el proyecto). */
+  const INFO = {
+    servicio: { title: "Servicio al cliente", text: "¿Necesitas ayuda con un pedido o con tu cuenta? Nuestro equipo te atiende por estos canales:",
+      list: ["Teléfono: 600 123 4567", "Correo: servicio@bunnyblue.cl", "Horario: lunes a viernes, de 9:00 a 18:00 h"] },
+    empresa: { title: "Nuestra Empresa", text: "BunnyBlue es una cadena de supermercados con casa matriz en Talca. Este sistema interno permite registrar, revisar y procesar los pedidos de nuestras sucursales.",
+      list: ["Fundada en 2026", "Misión: facilitar el trabajo de nuestras sucursales con un sistema interno claro y confiable para registrar, revisar y procesar pedidos", "Valores: cercanía, calidad y transparencia"] },
+    redes: { title: "Redes Sociales", text: "Síguenos para conocer ofertas y novedades de BunnyBlue:",
+      links: [{ label: "Instagram", href: "https://www.instagram.com/" }, { label: "Facebook", href: "https://www.facebook.com/" }, { label: "YouTube", href: "https://www.youtube.com/" }] }
+  };
+  document.querySelectorAll(".foot-links a").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    if (!document.querySelector(".overlay")) BB.modal(Object.assign({ tone: "blue", buttons: [{ label: "Cerrar" }] }, INFO[a.dataset.info]));
+  }));
   const out = document.getElementById("btn-salir");
   if (out) out.addEventListener("click", BB.logout);
 
   /* Modal estándar: BB.modal({ title, text, list, tone: "red|redx|green|orange|blue", buttons: [{label, kind, onClick}], onClose, auto })
      - tone "redx" muestra la ✕ (cuenta bloqueada); "red" muestra «!».
      - buttons: [] y auto: ms => aviso sin botones que se cierra solo. */
-  BB.modal = function ({ title, text, list, tone = "blue", buttons, onClose, auto }) {
+  BB.modal = function ({ title, text, list, links, tone = "blue", buttons, onClose, auto }) {
     const ov = document.createElement("div");
     ov.className = "overlay";
     const sym = { red: "!", redx: "✕", green: "✓", orange: "!", blue: "i" }[tone];
@@ -52,6 +64,11 @@
       const ul = document.createElement("ul");
       list.forEach(t => { const li = document.createElement("li"); li.textContent = "• " + t; ul.appendChild(li); });
       d.appendChild(ul);
+    }
+    if (links && links.length) { // enlaces externos (se abren en una pestaña nueva)
+      const box = document.createElement("div"); box.className = "m-links";
+      links.forEach(l => { const a = document.createElement("a"); a.href = l.href; a.textContent = l.label; a.target = "_blank"; a.rel = "noopener noreferrer"; box.appendChild(a); });
+      d.appendChild(box);
     }
     const close = fn => () => { ov.remove(); if (fn) fn(); };
     const defs = buttons || (auto ? [] : [{ label: "Aceptar", onClick: onClose }]);

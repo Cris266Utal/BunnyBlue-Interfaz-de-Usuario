@@ -19,8 +19,13 @@ Probado y exigido para **Google Chrome, Microsoft Edge, Opera, Mozilla Firefox y
 | Almacenamiento | `BBStore` (en `js/data.js`) envuelve `localStorage` y `sessionStorage`; si el navegador los bloquea, el sistema no se cae y el Home avisa. |
 | Selectores | **Visto bueno** y **Enviar a** contienen solo las opciones del requerimiento. El texto guía se dibuja encima y no es una opción (Safari lista las opciones `hidden`). |
 | Cantidad | Solo acepta dígitos en todos los navegadores (Firefox y Safari dejan escribir letras en `type="number"`). |
+| Sesión | `sessionStorage` con respaldo en `localStorage` (vence a las 3 h y se borra al cerrar sesión). Firefox, abriendo los archivos directamente, no conserva `sessionStorage` cuando se escribe una URL a mano; con el respaldo la sesión se mantiene. |
+| Pie de página | Los enlaces **Servicio al cliente**, **Nuestra Empresa** y **Redes Sociales** abren un cuadro con información de ejemplo. Quedan alineados a la derecha en todos los anchos de pantalla. |
 | Botón «Atrás» | Tras cerrar sesión, `pageshow` vuelve a validar el acceso (Safari, Firefox y Chrome guardan páginas en caché). |
 | Estilos | `appearance` con prefijo `-webkit-`, `inset` con alternativa `top/right/bottom/left`. |
+
+### Pruebas realizadas
+El recorrido completo (login, bloqueo, pedidos, productos, procesamiento y acceso cruzado por URL) se ejecutó con motores reales: **Chromium** (Chrome y Edge), **Gecko** (Firefox) y **WebKit** (Safari), abriendo los archivos directamente y desde un servidor web, sin errores de consola.
 
 ### Diagnóstico en cada navegador
 Abre `pruebas/compatibilidad.html`, pulsa *Continuar con la prueba 2* y revisa el resultado. Si dice **APROBADO**, el navegador comparte la sesión y los datos entre archivos y el sistema funciona abriéndolo directamente. Si dice **ATENCIÓN** (puede pasar en algunos navegadores con archivos locales), usa Live Server o GitHub Pages.
@@ -45,8 +50,9 @@ Los datos se guardan en el navegador (`localStorage`): un pedido ingresado con e
 
 ## Reglas de negocio implementadas
 - **Pedidos (RIU 4):** RUN validado con módulo 11, teléfono `+569XXXXXXXX`, cálculo en CLP, cantidad de 1 a 100, siempre una fila en blanco y buscador desde 3 letras sobre un catálogo de 59 productos, que muestra todas las coincidencias (por ejemplo «tal»: Tallarines, Tallo de apio, Tallo de perejil, Tallo de brócoli…), solo de productos habilitados.
+- **Envío de pedido:** al pulsar *Aceptar* en «Pedido enviado» se abre *Pedido Ingresado* para ver el pedido registrado.
 - **Pedido Ingresado (RIU 5):** selección única; Editar y Eliminar solo con una fila marcada. Un pedido ya procesado deja de aparecer y no se puede editar.
-- **Productos (RIU 6):** cantidad 0 deshabilita el producto automáticamente; no se puede deshabilitar ni eliminar un producto incluido en pedidos; el valor se bloquea si el producto está en uso o deshabilitado; el código no se edita.
+- **Productos (RIU 6):** cantidad 0 deshabilita el producto automáticamente y, al pasar de 0 a un número, lo vuelve a habilitar (queda disponible en el buscador de *Pedidos*); no se puede deshabilitar ni eliminar un producto incluido en pedidos; el valor se bloquea si el producto está en uso o deshabilitado; el código no se edita.
 - **Procesamiento (RIU 7):** el paso 1 lista solo los pedidos ingresados en la vista Pedidos y se elige uno; paso 2 muestra los datos en solo lectura y pide **VISTO BUENO** (Sí / No / Pendiente) y **ENVIAR A** (Producción / Bodega, solo esas dos opciones). ENVIAR A se habilita al elegir el visto bueno y «Aceptar» solo con ambos selectores completos.
 
 ## Estructura

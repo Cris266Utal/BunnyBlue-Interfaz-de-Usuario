@@ -10,7 +10,7 @@
   const num = v => Number(String(v).replace(/[$.\s]/g, "")) || 0;
   const val = f => f.id === "codigo" ? $(f.id).value.trim().toUpperCase() : $(f.id).value.trim();
   const lista = a => a.length > 1 ? a.slice(0, -1).join(", ") + " y " + a[a.length - 1] : a.join("");
-  let sel = null, editId = null, snap = "";
+  let sel = null, editId = null, snap = "", autoOff = false;
 
   /* ---- listado ---- */
   function render(focusId) {
@@ -58,16 +58,29 @@
     $("codigo").value = p ? p.id : ""; $("nombre").value = p ? p.name : "";
     $("cantidad").value = p ? p.stock : ""; $("valor").value = p ? BBData.clp(p.price) : "";
     $("estado").value = p ? p.estado : "Habilitado";
-    const uso = p && BBData.enUso(p.id), off = p && p.estado === "Deshabilitado";
-    $("codigo").readOnly = !!p; $("valor").readOnly = !!(uso || off);
+    autoOff = !!p && p.stock === 0 && p.estado === "Deshabilitado"; // deshabilitado solo por tener cantidad 0
+    $("codigo").readOnly = !!p;
     $("ley-codigo").textContent = p ? "(no editable)" : "";
-    $("ley-valor").textContent = uso ? "(no editable: producto en pedidos)" : off ? "(no editable: producto deshabilitado)" : "";
-    pintaEstado(); $("principal").classList.add("en-form");
+    pintaEstado(); bloqueoValor(); $("principal").classList.add("en-form");
     $("vista-lista").hidden = true; $("vista-form").hidden = false;
     snap = values(); (p ? $("nombre") : $("codigo")).focus();
   }
   const pintaEstado = () => { $("estado").dataset.v = $("estado").value; };
-  $("estado").addEventListener("change", pintaEstado);
+  /* RIU 6: el valor no se edita si el producto está deshabilitado o si ya se usa en pedidos. */
+  function bloqueoValor() {
+    const p = editId ? find(editId) : null, uso = !!p && BBData.enUso(p.id), off = $("estado").value === "Deshabilitado";
+    $("valor").readOnly = uso || off;
+    $("ley-valor").textContent = uso ? "(no editable: producto en pedidos)" : off ? "(no editable: producto deshabilitado)" : "";
+  }
+  /* Cantidad 0 => Deshabilitado automáticamente; si estaba deshabilitado por tener 0 y pasa a un número, vuelve a Habilitado. */
+  function sincronizaEstado() {
+    const t = $("cantidad").value.trim(); if (!/^\d{1,5}$/.test(t)) return;
+    if (Number(t) === 0) { $("estado").value = "Deshabilitado"; autoOff = true; }
+    else if (autoOff) { $("estado").value = "Habilitado"; autoOff = false; }
+    pintaEstado(); bloqueoValor();
+  }
+  $("cantidad").addEventListener("input", sincronizaEstado);
+  $("estado").addEventListener("change", () => { autoOff = false; pintaEstado(); bloqueoValor(); });
   function cerrar() { $("principal").classList.remove("en-form"); $("vista-form").hidden = true; $("vista-lista").hidden = false; render(); }
   $("volver").addEventListener("click", () => {
     if (values() === snap) { cerrar(); return; }
@@ -103,8 +116,10 @@
     const nuevo = { id, name: val(FIELDS[1]), price: num($("valor").value), stock, estado };
     if (actual) list[list.indexOf(actual)] = nuevo; else list.push(nuevo);
     BBData.saveProducts(list);
+    const reHab = !!actual && actual.stock === 0 && stock > 0 && estado === "Habilitado";
     BB.modal({ title: "Producto guardado", tone: "green", onClose: cerrar,
-      text: `${nuevo.name} (${id}) quedó ${estado}.` + (forzado ? " Como la cantidad es 0, se deshabilitó automáticamente." : "") });
+      text: `${nuevo.name} (${id}) quedó ${estado}.` + (forzado ? " Como la cantidad es 0, se deshabilitó automáticamente." : "") +
+        (reHab ? " Como la cantidad dejó de ser 0, se habilitó automáticamente y ya se puede pedir en la vista Pedidos." : "") });
   });
   render();
 })();

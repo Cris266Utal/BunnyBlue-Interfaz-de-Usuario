@@ -3,7 +3,14 @@
 const BB = {
   MAX_INTENTOS: 3,
   session() {
-    try { return JSON.parse(BBStore.session.get("bb_session")); } catch (e) { return null; }
+    try {
+      const s = JSON.parse(BBStore.session.get("bb_session"));
+      if (s) return s;
+      /* Respaldo: Firefox (abriendo los archivos directamente) no conserva sessionStorage cuando se escribe una URL a mano. */
+      const k = JSON.parse(BBStore.local.get("bb_session_keep"));
+      if (k && k.s && k.exp > Date.now()) { BBStore.session.set("bb_session", JSON.stringify(k.s)); return k.s; }
+      return null;
+    } catch (e) { return null; }
   },
   clean(t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase(); },
   home(role) { return role === "admin" ? "home-admin.html" : "home-user.html"; },
@@ -26,10 +33,12 @@ const BB = {
     }
     delete f[user.username];
     BB.saveFails(f);
-    BBStore.session.set("bb_session", JSON.stringify({ username: user.username, name: user.name, role: user.role }));
+    const ses = { username: user.username, name: user.name, role: user.role };
+    BBStore.session.set("bb_session", JSON.stringify(ses));
+    BBStore.local.set("bb_session_keep", JSON.stringify({ s: ses, exp: Date.now() + 3 * 60 * 60 * 1000 })); // vence a las 3 h
     return { code: "ok", role: user.role };
   },
-  logout() { BBStore.session.del("bb_session"); location.replace("../index.html"); },
+  logout() { BBStore.session.del("bb_session"); BBStore.local.del("bb_session_keep"); location.replace("../index.html"); },
   /* Se ejecuta al cargar cada vista: sin sesión -> login; perfil distinto -> su propio Home. */
   guard(role) {
     const s = BB.session();

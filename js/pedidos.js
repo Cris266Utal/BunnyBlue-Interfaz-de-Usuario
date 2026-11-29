@@ -86,7 +86,6 @@
   function refresh() {
     ensureBlank();
     $("total").textContent = "Total: " + BBData.clpTotal(total());
-    $("reglas").hidden = !rows.some(r => r.product);
     if (tbody.firstElementChild) paint(tbody.firstElementChild);
     const m = issues(), box = $("avisos");
     box.hidden = !m.length; box.innerHTML = ""; m.forEach(t => { const li = document.createElement("li"); li.textContent = t; box.appendChild(li); });
@@ -174,7 +173,7 @@
     } else {
       const id = BBData.nextId();
       orders.push({ id, cliente: cliente(), items: lines(), estado: "Ingresado", creadoPor: BB.session().username }); BBData.saveOrders(orders);
-      BB.modal({ title: "Pedido enviado", text: `El pedido fue enviado correctamente.\nTotal: ${t}`, tone: "green", onClose: reset });
+      BB.modal({ title: "Pedido enviado", text: `El pedido fue enviado correctamente.\nTotal: ${t}`, tone: "green", onClose: () => { location.href = "pedido-ingresado.html"; } });
     }
   }
   function reset() { FIELDS.forEach(f => $(f.id).value = ""); intentado = false; lock(false); $("nombre").blur(); setRows([]); showErrors(); renderBar(); }
