@@ -68,7 +68,7 @@
   const pintaEstado = () => { $("estado").dataset.v = $("estado").value; };
   /* RIU 6: el valor no se edita si el producto está deshabilitado o si ya se usa en pedidos. */
   function bloqueoValor() {
-    const p = editId ? find(editId) : null, uso = !!p && BBData.enUso(p.id), off = $("estado").value === "Deshabilitado";
+    const p = editId ? find(editId) : null, uso = !!p && BBData.enUso(p.id), off = !!p && $("estado").value === "Deshabilitado"; // un producto nuevo siempre permite escribir su valor
     $("valor").readOnly = uso || off;
     $("ley-valor").textContent = uso ? "(no editable: producto en pedidos)" : off ? "(no editable: producto deshabilitado)" : "";
   }
@@ -83,9 +83,10 @@
   $("estado").addEventListener("change", () => { autoOff = false; pintaEstado(); bloqueoValor(); });
   function cerrar() { $("principal").classList.remove("en-form"); $("vista-form").hidden = true; $("vista-lista").hidden = false; render(); }
   $("volver").addEventListener("click", () => {
-    if (values() === snap) { cerrar(); return; }
-    BB.modal({ title: "¿Volver sin guardar?", text: "Los cambios que hiciste en este producto no se guardarán.", tone: "orange",
-      buttons: [{ label: "Seguir editando", kind: "sec" }, { label: "Volver", onClick: cerrar }] });
+    const cambios = values() !== snap;
+    BB.modal({ title: cambios ? "¿Volver sin guardar?" : "¿Volver al listado?", tone: "orange",
+      text: cambios ? "Los cambios que hiciste en este producto no se guardarán." : "Volverás al listado de productos.",
+      buttons: [{ label: cambios ? "Seguir editando" : "Cancelar", kind: "sec" }, { label: "Volver", onClick: cerrar }] });
   });
   $("borrar").addEventListener("click", () => {
     BB.modal({ title: "¿Borrar los campos?", text: "Se vaciarán todos los datos escritos en el formulario.", tone: "orange",

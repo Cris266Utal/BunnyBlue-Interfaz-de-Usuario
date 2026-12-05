@@ -8,8 +8,7 @@
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/pedidos.css">
   <script src="../js/data.js"></script>
-  <script src="../js/auth.js"></script>
-  <script>BB.guard("user");</script>
+  <script src="../js/auth.js" data-role="user"></script>
 </head>
 <body data-page="pedidos.html">
   <div id="head"></div>
@@ -20,7 +19,7 @@
         <div class="card-head"><h2 id="t-datos">Datos del cliente</h2><span class="badge" id="badge" hidden>DATOS COMPLETOS</span></div>
         <div class="campo"><label for="nombre">Nombre completo</label><input id="nombre" type="text" maxlength="255" placeholder="Ej: María González Pérez" autocomplete="off"><p class="nota" id="n-nombre" aria-live="polite"></p></div>
         <div class="campo"><label for="run">RUN</label><input id="run" type="text" maxlength="255" placeholder="Ej: 12.345.678-K" autocomplete="off"><p class="nota" id="n-run" aria-live="polite"></p></div>
-        <div class="campo"><label for="telefono">Teléfono</label><input id="telefono" type="text" maxlength="16" placeholder="Ej: +569XXXXXXXX" autocomplete="off"><p class="nota" id="n-telefono" aria-live="polite"></p></div>
+        <div class="campo"><label for="telefono">Teléfono</label><input id="telefono" type="text" maxlength="13" inputmode="tel" placeholder="Ej: +56987654321" autocomplete="off"><p class="nota" id="n-telefono" aria-live="polite"></p></div>
         <div class="campo"><label for="correo">Correo</label><input id="correo" type="text" maxlength="255" placeholder="Ej: nombre@correo.cl" autocomplete="off"><p class="nota" id="n-correo" aria-live="polite"></p></div>
         <div class="campo"><label for="direccion">Dirección</label><input id="direccion" type="text" maxlength="255" placeholder="Ej: Av. Libertad 123, Talca" autocomplete="off"><p class="nota" id="n-direccion" aria-live="polite"></p></div>
         <div class="acciones" id="acciones"></div>

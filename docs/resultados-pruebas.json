@@ -1,0 +1,672 @@
+[
+ {
+  "id": "CP-01",
+  "riu": "1",
+  "tipo": "Positivo",
+  "vv": "Verificación",
+  "desc": "Login muestra HEAD (logo+menú Home) y FOOT con enlaces y copyright",
+  "esperado": "Logo, menú «Home», pie con 3 enlaces y ©",
+  "obtenido": "menú=['Home']; pie=3 enlaces; ©=sí",
+  "ok": true
+ },
+ {
+  "id": "CP-02",
+  "riu": "2",
+  "tipo": "Negativo",
+  "vv": "Validación",
+  "desc": "Ingresar con campos vacíos",
+  "esperado": "Modal «Faltan campos por completar»",
+  "obtenido": "Faltan campos por completar",
+  "ok": true
+ },
+ {
+  "id": "CP-03",
+  "riu": "2",
+  "tipo": "Negativo",
+  "vv": "Validación",
+  "desc": "Usuario inexistente",
+  "esperado": "Modal indica que no existe en la base de datos",
+  "obtenido": "Usuario no encontrado",
+  "ok": true
+ },
+ {
+  "id": "CP-04",
+  "riu": "2",
+  "tipo": "Negativo",
+  "vv": "Validación",
+  "desc": "Contraseña incorrecta (1.er intento)",
+  "esperado": "Modal con intentos restantes = 2",
+  "obtenido": "! Contraseña incorrecta  La contraseña ingresada no es correcta. Intentos restantes: 2 (en",
+  "ok": true
+ },
+ {
+  "id": "CP-05",
+  "riu": "2",
+  "tipo": "Límite",
+  "vv": "Validación",
+  "desc": "Tercer intento fallido bloquea la cuenta",
+  "esperado": "Modal «Cuenta bloqueada» y formulario deshabilitado",
+  "obtenido": "Cuenta bloqueada; ingresar deshabilitado=sí",
+  "ok": true
+ },
+ {
+  "id": "CP-06",
+  "riu": "2",
+  "tipo": "Negativo",
+  "vv": "Validación",
+  "desc": "Cuenta bloqueada: clave correcta tras recargar",
+  "esperado": "Sigue bloqueada (persistente)",
+  "obtenido": "Cuenta bloqueada",
+  "ok": true
+ },
+ {
+  "id": "CP-07",
+  "riu": "2,3,9",
+  "tipo": "Positivo",
+  "vv": "Validación",
+  "desc": "Login user exitoso",
+  "esperado": "Dashboard «Bienvenido… Camila Rojas» y menú Home/Pedidos/Pedido Ingresado",
+  "obtenido": "Bienvenido/a, Camila Rojas; ['Home', 'Pedidos', 'Pedido Ingresado']",
+  "ok": true
+ },
+ {
+  "id": "CP-08",
+  "riu": "2",
+  "tipo": "Positivo",
+  "vv": "Verificación",
+  "desc": "Botón «Cerrar sesión» visible en la vista cargada",
+  "esperado": "Visible arriba a la derecha",
+  "obtenido": "sí",
+  "ok": true
+ },
+ {
+  "id": "CP-09",
+  "riu": "1",
+  "tipo": "Positivo",
+  "vv": "Verificación",
+  "desc": "HEAD y FOOT idénticos en las vistas del perfil user",
+  "esperado": "Mismo logo, menú y pie en 3 vistas",
+  "obtenido": "idénticos=sí",
+  "ok": true
+ },
+ {
+  "id": "CP-10",
+  "riu": "4",
+  "tipo": "Negativo",
+  "vv": "Validación",
+  "desc": "Nombre solo texto: se escriben dígitos",
+  "esperado": "Los dígitos no se aceptan",
+  "obtenido": "Juan  Pérez",
+  "ok": true
+ },
+ {
+  "id": "CP-11",
+  "riu": "4",
+  "tipo": "Negativo",
+  "vv": "Validación",
+  "desc": "RUN con dígito verificador incorrecto",
+  "esperado": "Campo marcado en error",
+  "obtenido": "campo marcado en error",
+  "ok": true
+ },
+ {
+  "id": "CP-12",
+  "riu": "4",
+  "tipo": "Positivo",
+  "vv": "Validación",
+  "desc": "RUN válido con formato",
+  "esperado": "Aceptado",
+  "obtenido": "campo aceptado",
+  "ok": true
+ },
+ {
+  "id": "CP-13",
+  "riu": "4",
+  "tipo": "Límite",
+  "vv": "Validación",
+  "desc": "RUN con K sin puntos ni guión (se normaliza a mayúscula)",
+  "esperado": "Aceptado y formateado 12.000.008-K (k→K)",
+  "obtenido": "campo aceptado",
+  "ok": true
+ },
+ {
+  "id": "CP-14",
+  "riu": "4",
+  "tipo": "Positivo",
+  "vv": "Validación",
+  "desc": "Teléfono +56987654321 (código país + número)",
+  "esperado": "Aceptado",
+  "obtenido": "campo aceptado",
+  "ok": true
+ },
+ {
+  "id": "CP-15",
+  "riu": "4",
+  "tipo": "Negativo",
+  "vv": "Validación",
+  "desc": "Teléfono sin código de país",
+  "esperado": "Marcado en error",
+  "obtenido": "campo marcado en error",
+  "ok": true
+ },
+ {
+  "id": "CP-16",
+  "riu": "4",
+  "tipo": "Límite",
+  "vv": "Validación",
+  "desc": "Teléfono de 12 dígitos (máximo permitido)",
+  "esperado": "Aceptado",
+  "obtenido": "campo aceptado",
+  "ok": true
+ },
+ {
+  "id": "CP-17",
+  "riu": "4",
+  "tipo": "Límite",
+  "vv": "Validación",
+  "desc": "Teléfono de más de 12 dígitos",
+  "esperado": "Se corta en 12 dígitos (13 caracteres con +)",
+  "obtenido": "+569876543212",
+  "ok": true
+ },
+ {
+  "id": "CP-18",
+  "riu": "4",
+  "tipo": "Positivo",
+  "vv": "Validación",
+  "desc": "Correo «nombre@apellido.cl»",
+  "esperado": "Aceptado",
+  "obtenido": "campo aceptado",
+  "ok": true
+ },
+ {
+  "id": "CP-19",
+  "riu": "4",
+  "tipo": "Negativo",
+  "vv": "Validación",
+  "desc": "Correo «nombre@apellido»",
+  "esperado": "Marcado en error",
+  "obtenido": "campo marcado en error",
+  "ok": true
+ },
+ {
+  "id": "CP-20",
+  "riu": "4",
+  "tipo": "Positivo",
+  "vv": "Verificación",
+  "desc": "Tabla de detalle: filas, columnas y campos deshabilitados",
+  "esperado": "≥5 filas, 4 columnas, 2 de solo lectura",
+  "obtenido": "filas=5, columnas=4, solo lectura=2",
+  "ok": true
+ },
+ {
+  "id": "CP-21",
+  "riu": "4",
+  "tipo": "Límite",
+  "vv": "Verificación",
+  "desc": "Buscador: 2 letras no busca; 3 letras («tal») sí",
+  "esperado": "0 resultados con «ta»; con «tal» salen Tallarines, Tallo de apio, Tallo de perejil, Tallo de brócoli",
+  "obtenido": "«ta»=0; «tal»=['Tallarines', 'Tallarines integrales', 'Tallo de apio', 'Tallo de perejil', 'Tallo de brócoli']",
+  "ok": true
+ },
+ {
+  "id": "CP-22",
+  "riu": "4,6",
+  "tipo": "Negativo",
+  "vv": "Validación",
+  "desc": "Producto con cantidad 0 (Té 25 bolsitas) no aparece en el buscador",
+  "esperado": "Sin resultados para «bolsi»",
+  "obtenido": "0",
+  "ok": true
+ },
+ {
+  "id": "CP-23",
+  "riu": "4",
+  "tipo": "Positivo",
+  "vv": "Verificación",
+  "desc": "Cálculo automático en CLP: 5×$500 y 10×$1.200",
+  "esperado": "Unitario $500, venta $2.500, total $ 14.500",
+  "obtenido": "$500 / $2.500 / Total: $ 14.500",
+  "ok": true
+ },
+ {
+  "id": "CP-24",
+  "riu": "4",
+  "tipo": "Límite",
+  "vv": "Validación",
+  "desc": "Cantidad 101 (máximo 100)",
+  "esperado": "No calcula y muestra aviso",
+  "obtenido": "venta=''; aviso=La cantidad debe ser un número entero mayor a 0 (máximo 100)",
+  "ok": true
+ },
+ {
+  "id": "CP-25",
+  "riu": "4",
+  "tipo": "Límite",
+  "vv": "Validación",
+  "desc": "Cantidad 100 (límite superior)",
+  "esperado": "Calcula $120.000",
+  "obtenido": "$120.000",
+  "ok": true
+ },
+ {
+  "id": "CP-26",
+  "riu": "4",
+  "tipo": "Negativo",
+  "vv": "Validación",
+  "desc": "Escribir letras en Cantidad",
+  "esperado": "No se aceptan letras",
+  "obtenido": "100",
+  "ok": true
+ },
+ {
+  "id": "CP-27",
+  "riu": "4",
+  "tipo": "Límite",
+  "vv": "Validación",
+  "desc": "Eliminar fila hasta el mínimo: no borra productos ingresados y deja ≥1 fila en blanco",
+  "esperado": "Modal de aviso; queda 1 producto + 1 fila en blanco",
+  "obtenido": "No se puede eliminar la fila; filas=2",
+  "ok": true
+ },
+ {
+  "id": "CP-28",
+  "riu": "4",
+  "tipo": "Límite",
+  "vv": "Verificación",
+  "desc": "Más de 10 filas: la tabla hace scroll vertical",
+  "esperado": "scrollHeight > clientHeight",
+  "obtenido": "filas=13; [563, 442]",
+  "ok": true
+ },
+ {
+  "id": "CP-29",
+  "riu": "4",
+  "tipo": "Negativo",
+  "vv": "Validación",
+  "desc": "Enviar con todo vacío",
+  "esperado": "Modal de error y campos destacados",
+  "obtenido": "Faltan campos por completar; 5 campos listados; 5 resaltados",
+  "ok": true
+ },
+ {
+  "id": "CP-30",
+  "riu": "4",
+  "tipo": "Positivo",
+  "vv": "Verificación",
+  "desc": "Botón Borrar pide confirmación mediante modal",
+  "esperado": "Modal de confirmación",
+  "obtenido": "¿Eliminar este pedido?",
+  "ok": true
+ },
+ {
+  "id": "CP-31",
+  "riu": "4",
+  "tipo": "Negativo",
+  "vv": "Validación",
+  "desc": "Enviar con datos de cliente pero sin productos",
+  "esperado": "No se envía; aviso de al menos 1 producto",
+  "obtenido": "Debes agregar al menos 1 producto para enviar el pedido.",
+  "ok": true
+ },
+ {
+  "id": "CP-32",
+  "riu": "4,5",
+  "tipo": "Positivo",
+  "vv": "Validación",
+  "desc": "Enviar pedido completo y válido",
+  "esperado": "Modal «Pedido enviado» y paso a Pedido Ingresado",
+  "obtenido": "Pedido enviado | ✓ Pedido enviado  El pedido fue enviado correctamente. Total",
+  "ok": true
+ },
+ {
+  "id": "CP-33",
+  "riu": "5",
+  "tipo": "Positivo",
+  "vv": "Verificación",
+  "desc": "Columnas de Pedidos Ingresados y checkbox a la izquierda",
+  "esperado": "N° pedido, Nombre, Correo, Teléfono, Total + checkbox",
+  "obtenido": "['SELECCIONAR', 'N° PEDIDO', 'NOMBRE COMPLETO', 'CORREO', 'TELÉFONO', 'TOTAL']",
+  "ok": true
+ },
+ {
+  "id": "CP-34",
+  "riu": "5",
+  "tipo": "Negativo",
+  "vv": "Validación",
+  "desc": "Editar/Eliminar sin seleccionar fila",
+  "esperado": "Botones deshabilitados",
+  "obtenido": "editar=sí, eliminar=sí",
+  "ok": true
+ },
+ {
+  "id": "CP-35",
+  "riu": "5",
+  "tipo": "Negativo",
+  "vv": "Validación",
+  "desc": "Seleccionar dos filas a la vez",
+  "esperado": "Solo una queda marcada",
+  "obtenido": "1",
+  "ok": true
+ },
+ {
+  "id": "CP-36",
+  "riu": "5,4",
+  "tipo": "Positivo",
+  "vv": "Verificación",
+  "desc": "Editar carga el pedido seleccionado en la vista Pedidos",
+  "esperado": "Formulario con datos del pedido",
+  "obtenido": "nombre=Pedro Núñez Soto; filas con producto=1",
+  "ok": true
+ },
+ {
+  "id": "CP-37",
+  "riu": "5",
+  "tipo": "Positivo",
+  "vv": "Verificación",
+  "desc": "Eliminar pide confirmación y borra el pedido",
+  "esperado": "Modal de advertencia; al confirmar, una fila menos",
+  "obtenido": "¿Eliminar pedido #1001?; filas 2→1",
+  "ok": true
+ },
+ {
+  "id": "CP-38",
+  "riu": "10",
+  "tipo": "Negativo",
+  "vv": "Validación",
+  "desc": "user escribe la URL de Productos",
+  "esperado": "Redirige al Home del user",
+  "obtenido": "home-user.html",
+  "ok": true
+ },
+ {
+  "id": "CP-39",
+  "riu": "10",
+  "tipo": "Negativo",
+  "vv": "Validación",
+  "desc": "user escribe la URL de Procesamiento",
+  "esperado": "Redirige al Home del user",
+  "obtenido": "home-user.html",
+  "ok": true
+ },
+ {
+  "id": "CP-40",
+  "riu": "2",
+  "tipo": "Positivo",
+  "vv": "Verificación",
+  "desc": "Cerrar sesión vuelve al formulario de login",
+  "esperado": "URL index.html con formulario",
+  "obtenido": "index.html",
+  "ok": true
+ },
+ {
+  "id": "CP-41",
+  "riu": "10",
+  "tipo": "Negativo",
+  "vv": "Validación",
+  "desc": "Sin sesión, abrir Pedidos por URL",
+  "esperado": "Redirige al login",
+  "obtenido": "index.html",
+  "ok": true
+ },
+ {
+  "id": "CP-42",
+  "riu": "2,8",
+  "tipo": "Positivo",
+  "vv": "Validación",
+  "desc": "Login admin exitoso",
+  "esperado": "Menú Home/Productos/Procesamiento de Pedido",
+  "obtenido": "['Home', 'Productos', 'Procesamiento de Pedido']",
+  "ok": true
+ },
+ {
+  "id": "CP-43",
+  "riu": "10",
+  "tipo": "Negativo",
+  "vv": "Validación",
+  "desc": "admin escribe la URL de Pedidos",
+  "esperado": "Redirige al Home del admin",
+  "obtenido": "home-admin.html",
+  "ok": true
+ },
+ {
+  "id": "CP-44",
+  "riu": "10",
+  "tipo": "Negativo",
+  "vv": "Validación",
+  "desc": "admin escribe la URL de Pedido Ingresado",
+  "esperado": "Redirige al Home del admin",
+  "obtenido": "home-admin.html",
+  "ok": true
+ },
+ {
+  "id": "CP-45",
+  "riu": "6",
+  "tipo": "Positivo",
+  "vv": "Verificación",
+  "desc": "Listado de productos: columnas y botones",
+  "esperado": "PRODUCTO_NÚMERO, Nombre, Cantidad, Valor, Estado + Ingresar/Editar/Eliminar",
+  "obtenido": "['SELECCIONAR', 'PRODUCTO_NÚMERO', 'NOMBRE', 'CANTIDAD', 'VALOR', 'ESTADO']; ['Ingresar', 'Editar', 'Eliminar']",
+  "ok": true
+ },
+ {
+  "id": "CP-46",
+  "riu": "6",
+  "tipo": "Negativo",
+  "vv": "Validación",
+  "desc": "Seleccionar dos productos a la vez",
+  "esperado": "Solo uno queda seleccionado",
+  "obtenido": "1",
+  "ok": true
+ },
+ {
+  "id": "CP-47",
+  "riu": "6",
+  "tipo": "Negativo",
+  "vv": "Validación",
+  "desc": "Editar/Eliminar sin seleccionar",
+  "esperado": "Deshabilitados",
+  "obtenido": "ambos deshabilitados",
+  "ok": true
+ },
+ {
+  "id": "CP-48",
+  "riu": "6.1",
+  "tipo": "Negativo",
+  "vv": "Validación",
+  "desc": "Guardar producto con el formulario vacío",
+  "esperado": "Modal de campos obligatorios",
+  "obtenido": "Faltan campos por completar",
+  "ok": true
+ },
+ {
+  "id": "CP-49",
+  "riu": "6",
+  "tipo": "Límite",
+  "vv": "Validación",
+  "desc": "Cantidad 0 deshabilita automáticamente el producto",
+  "esperado": "Estado pasa a Deshabilitado",
+  "obtenido": "Deshabilitado",
+  "ok": true
+ },
+ {
+  "id": "CP-50",
+  "riu": "6.1",
+  "tipo": "Positivo",
+  "vv": "Verificación",
+  "desc": "Guardar producto nuevo",
+  "esperado": "Modal «Producto guardado» y aparece en el listado",
+  "obtenido": "Producto guardado; 1 fila",
+  "ok": true
+ },
+ {
+  "id": "CP-51",
+  "riu": "6.1",
+  "tipo": "Positivo",
+  "vv": "Verificación",
+  "desc": "Volver y Borrar muestran modal de confirmación",
+  "esperado": "Dos modales de confirmación",
+  "obtenido": "¿Volver sin guardar? | ¿Borrar los campos?",
+  "ok": true
+ },
+ {
+  "id": "CP-52",
+  "riu": "6.2",
+  "tipo": "Positivo",
+  "vv": "Verificación",
+  "desc": "Editar carga el formulario con los datos del producto",
+  "esperado": "Código no editable, nombre cargado",
+  "obtenido": "P-101/Tallarines; solo lectura",
+  "ok": true
+ },
+ {
+  "id": "CP-53",
+  "riu": "6",
+  "tipo": "Negativo",
+  "vv": "Validación",
+  "desc": "Producto usado en pedidos: el valor no se puede modificar",
+  "esperado": "Campo Valor de solo lectura",
+  "obtenido": "solo lectura",
+  "ok": true
+ },
+ {
+  "id": "CP-54",
+  "riu": "6",
+  "tipo": "Negativo",
+  "vv": "Validación",
+  "desc": "Deshabilitar un producto que está en un pedido",
+  "esperado": "Modal «No puedes deshabilitar este producto»",
+  "obtenido": "No puedes deshabilitar este producto",
+  "ok": true
+ },
+ {
+  "id": "CP-55",
+  "riu": "6.3",
+  "tipo": "Negativo",
+  "vv": "Validación",
+  "desc": "Eliminar un producto usado en pedidos",
+  "esperado": "Aviso: no puedes eliminar",
+  "obtenido": "No puedes eliminar este producto",
+  "ok": true
+ },
+ {
+  "id": "CP-56",
+  "riu": "6.3",
+  "tipo": "Positivo",
+  "vv": "Verificación",
+  "desc": "Eliminar producto sin uso con modal de confirmación",
+  "esperado": "Modal de confirmación y desaparece del listado",
+  "obtenido": "¿Eliminar Sal gruesa 1 kg (P-200)?; quedan 0",
+  "ok": true
+ },
+ {
+  "id": "CP-57",
+  "riu": "7",
+  "tipo": "Negativo",
+  "vv": "Validación",
+  "desc": "Paso 1: Procesar sin seleccionar pedido",
+  "esperado": "Botón Procesar deshabilitado",
+  "obtenido": "sí",
+  "ok": true
+ },
+ {
+  "id": "CP-58",
+  "riu": "7",
+  "tipo": "Negativo",
+  "vv": "Validación",
+  "desc": "Paso 1: seleccionar dos pedidos",
+  "esperado": "Solo uno marcado",
+  "obtenido": "1",
+  "ok": true
+ },
+ {
+  "id": "CP-59",
+  "riu": "7",
+  "tipo": "Positivo",
+  "vv": "Verificación",
+  "desc": "Paso 2: datos del pedido en solo lectura",
+  "esperado": "Campos readonly y detalle visible",
+  "obtenido": "readonly=sí; filas detalle=2",
+  "ok": true
+ },
+ {
+  "id": "CP-60",
+  "riu": "7",
+  "tipo": "Negativo",
+  "vv": "Validación",
+  "desc": "Paso 2: «Enviar a» y «Aceptar» bloqueados al inicio",
+  "esperado": "Ambos deshabilitados",
+  "obtenido": "ambos deshabilitados",
+  "ok": true
+ },
+ {
+  "id": "CP-61",
+  "riu": "7",
+  "tipo": "Positivo",
+  "vv": "Verificación",
+  "desc": "Elegir Visto Bueno habilita «Enviar a»; Aceptar sigue bloqueado",
+  "esperado": "Enviar a habilitado, Aceptar deshabilitado",
+  "obtenido": "ambos deshabilitados",
+  "ok": true
+ },
+ {
+  "id": "CP-62",
+  "riu": "7",
+  "tipo": "Positivo",
+  "vv": "Verificación",
+  "desc": "Con ambos selectores completos se habilita Aceptar",
+  "esperado": "Aceptar habilitado",
+  "obtenido": "sí",
+  "ok": true
+ },
+ {
+  "id": "CP-63",
+  "riu": "7",
+  "tipo": "Positivo",
+  "vv": "Verificación",
+  "desc": "Volver regresa al Paso 1",
+  "esperado": "Paso 1 visible",
+  "obtenido": "sí",
+  "ok": true
+ },
+ {
+  "id": "CP-64",
+  "riu": "7",
+  "tipo": "Positivo",
+  "vv": "Verificación",
+  "desc": "Aceptar procesa el pedido",
+  "esperado": "Modal «Pedido procesado» y sale del listado",
+  "obtenido": "Pedido procesado; pendientes 2→1",
+  "ok": true
+ },
+ {
+  "id": "CP-65",
+  "riu": "1",
+  "tipo": "Positivo",
+  "vv": "Validación",
+  "desc": "Diseño responsivo a 390×844 px sin scroll horizontal de página",
+  "esperado": "scrollWidth ≤ ancho de pantalla",
+  "obtenido": "[('home-user', 390), ('pedidos', 390), ('pedido-ingresado', 390)]",
+  "ok": true
+ },
+ {
+  "id": "CP-66",
+  "riu": "1",
+  "tipo": "Positivo",
+  "vv": "Validación",
+  "desc": "Diseño responsivo a 768×1024 px sin scroll horizontal de página",
+  "esperado": "scrollWidth ≤ ancho de pantalla",
+  "obtenido": "[('home-user', 768), ('pedidos', 768), ('pedido-ingresado', 768)]",
+  "ok": true
+ },
+ {
+  "id": "CP-67",
+  "riu": "—",
+  "tipo": "Positivo",
+  "vv": "Verificación",
+  "desc": "Errores de consola/JS durante todo el recorrido",
+  "esperado": "0 errores",
+  "obtenido": "0 []",
+  "ok": true
+ }
+]

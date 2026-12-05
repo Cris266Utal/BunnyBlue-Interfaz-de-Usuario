@@ -9,7 +9,7 @@
   const FIELDS = [
     { id: "nombre", label: "NOMBRE COMPLETO", ok: BBV.nombre, hint: "Ingresa nombre y apellido." },
     { id: "run", label: "RUN", ok: BBV.run, hint: "RUN inválido. Ej.: 12.345.678-5" },
-    { id: "telefono", label: "TELÉFONO", ok: BBV.tel, hint: "Formato: +56912345678" },
+    { id: "telefono", label: "TELÉFONO", ok: BBV.tel, hint: "Formato: +56987654321 (código país + número, máx. 12 dígitos)" },
     { id: "correo", label: "CORREO", ok: BBV.correo, hint: "Correo inválido. Ej.: nombre@correo.cl" },
     { id: "direccion", label: "DIRECCIÓN", ok: BBV.dir, hint: "Ingresa calle y número." }
   ];
@@ -42,14 +42,17 @@
     const bar = $("acciones"); bar.textContent = "";
     const add = (t, cls, fn) => { const b = document.createElement("button"); b.type = "button"; b.className = "btn " + cls; b.textContent = t; b.addEventListener("click", fn); bar.appendChild(b); };
     if (editId) { add("Cancelar", "sec", () => location.href = "pedido-ingresado.html"); add("Borrar", "peligro", borrar); add("Guardar cambios", "", enviar); }
-    else { if (locked) add("Editar datos", "sec", () => lock(false)); if (datosOk()) add("Borrar", "peligro", borrar); add("Enviar", "", enviar); }
+    else { add("Borrar", "peligro", borrar); add("Enviar", "", enviar); }
   }
-  $("card-datos").addEventListener("input", () => { showErrors(); renderBar(); });
-  $("card-datos").addEventListener("focusout", () => setTimeout(() => {
-    if ($("card-datos").contains(document.activeElement)) return;
-    $("run").value = BBV.run($("run").value) ? BBV.formatRun($("run").value) : $("run").value;
+  $("card-datos").addEventListener("input", e => {
+    if (e.target.id === "nombre") e.target.value = e.target.value.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ' .-]/g, ""); // solo texto (RIU 4)
+    if (e.target.id === "telefono") e.target.value = e.target.value.replace(/(?!^\+)[^\d]/g, "");              // solo + y dígitos
     showErrors(); renderBar();
-    if (!editId && datosOk()) lock(true);
+  });
+  /* Validación por campo al salir de él (no solo al salir de todo el formulario). */
+  $("card-datos").addEventListener("focusout", () => setTimeout(() => {
+    if (document.activeElement !== $("run") && BBV.run($("run").value)) $("run").value = BBV.formatRun($("run").value);
+    showErrors(); renderBar();
   }, 0));
 
   /* ---- detalle del pedido ---- */

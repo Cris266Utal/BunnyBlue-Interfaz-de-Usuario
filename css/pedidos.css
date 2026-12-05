@@ -56,7 +56,7 @@ main.m-lista{padding:52px 50px 48px}
 .vacio-msg{background:var(--claro);border-radius:12px;padding:24px;color:var(--titulo);text-align:center;margin:0}
 .sr{position:absolute;left:-9999px}
 
-@media (max-width:1000px){.dos-col{grid-template-columns:1fr}}
+@media (max-width:1000px){.dos-col{grid-template-columns:minmax(0,1fr)}.dos-col>.tarjeta{min-width:0}}
 @media (max-width:720px){main.m-lista{padding:24px 16px}.barra-centro{gap:12px}.barra-centro .btn{width:100%}.total-box{width:100%}
   .tabla-lista{min-width:640px}.m-lista .tabla-scroll{overflow-x:auto}
   tr:not(.tiene) td.prod:focus-within::after{display:none}}

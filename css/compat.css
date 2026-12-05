@@ -1,0 +1,8 @@
+/* Estilos de las páginas de diagnóstico de compatibilidad (pruebas/). */
+.compat{max-width:760px;margin:40px auto;padding:0 16px}
+.compat ul{list-style:none;padding:0}
+.compat li{padding:6px 0}
+.ok-t{color:var(--verde,#257E3D)}
+.mal-t{color:var(--rojo,#B73A3E);font-weight:700}
+#ua{font-size:12px;word-break:break-all}
+.compat .btn-link{display:inline-flex;align-items:center;text-decoration:none}

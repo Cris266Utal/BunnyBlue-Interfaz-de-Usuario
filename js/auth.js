@@ -42,8 +42,13 @@ const BB = {
   /* Se ejecuta al cargar cada vista: sin sesión -> login; perfil distinto -> su propio Home. */
   guard(role) {
     const s = BB.session();
-    if (!s) location.replace("../index.html");
-    else if (s.role !== role) location.replace(BB.home(s.role));
+    if (!s || s.role !== role) {
+      document.documentElement.style.display = "none"; // evita que se vea contenido del otro perfil mientras redirige
+      location.replace(!s ? "../index.html" : BB.home(s.role));
+    }
     window.addEventListener("pageshow", e => { if (e.persisted) BB.guard(role); });
   }
 };
+
+/* Cada vista declara su perfil en la etiqueta: <script src="../js/auth.js" data-role="user"></script> (sin JS embebido en el HTML). */
+(function () { const cs = document.currentScript; if (cs && cs.dataset.role) BB.guard(cs.dataset.role); })();

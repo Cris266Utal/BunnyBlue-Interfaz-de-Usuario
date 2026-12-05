@@ -13,7 +13,7 @@ const BBV = {
     const c = s.replace(/[.\s-]/g, "").toUpperCase();
     return c.slice(0, -1).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "-" + c.slice(-1);
   },
-  tel: s => /^\+569\d{8}$/.test(s.replace(/\s/g, "")),
+  tel: s => /^\+[1-9]\d{7,11}$/.test(s.replace(/\s/g, "")), // + código país + número, máx. 12 dígitos
   correo: s => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.trim()),
   dir: s => s.trim().length >= 5
 };
